@@ -1,0 +1,1428 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   HIGH-PERFORMANCE CORE FOUNDATION & COMPOSITOR RULES
+   ========================================================================== */
+
+html {
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+  scrollbar-gutter: stable;
+}
+
+/* Unified Apple Theme Transitions Active */
+
+body {
+  background-color: var(--bg-light, #e8edf5);
+  color: #1e293b;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  text-rendering: optimizeLegibility;
+}
+
+html.dark body {
+  background-color: var(--bg-dark, #0b0f19);
+  color: #f1f5f9;
+}
+
+html:not(.dark) .erp-bg {
+  background-color: #e8edf5;
+}
+
+/* ==========================================================================
+   ERP DESIGN SYSTEM COMPONENTS
+   ========================================================================== */
+
+/* Main Background Surface */
+.erp-bg {
+  background-color: #e8edf5;
+  min-height: 100vh;
+}
+
+/* Sidebar Layout & Transitions */
+.erp-sidebar {
+  background-color: #ffffff;
+  border-right: 1px solid #e2e8f0;
+  transition: width 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease, border-color 0.2s ease;
+  will-change: width;
+}
+
+html.dark .erp-sidebar {
+  background-color: #111726;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.erp-sidebar-header {
+  background-color: #0e1422;
+  color: #ffffff;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+html.dark .erp-sidebar-header {
+  background-color: #0e1422;
+  color: #f1f5f9;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Nav Item Styling - High Performance & GPU-Composited */
+.erp-nav-item {
+  color: #64748b;
+  border-left: 3px solid transparent;
+  position: relative;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 120ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.erp-nav-item:active {
+  transform: scale(0.985);
+}
+
+.erp-nav-item:hover {
+  background-color: #eff3fe;
+  color: #0f172a;
+}
+
+html.dark .erp-nav-item {
+  color: #94a3b8;
+}
+
+html.dark .erp-nav-item:hover {
+  background-color: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+}
+
+.erp-nav-item.active {
+  background-color: #e0e7ff;
+  color: #304FFE;
+  font-weight: 600;
+  border-left: 4px solid #304FFE;
+}
+
+html.dark .erp-nav-item.active {
+  background-color: rgba(48, 79, 254, 0.16);
+  color: #8295ff;
+  font-weight: 600;
+  border-left: 4px solid #3b5bfd;
+}
+
+html.dark .erp-nav-item.active:hover {
+  background-color: rgba(48, 79, 254, 0.24);
+  color: #a4b3ff;
+}
+
+.erp-nav-item svg {
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.erp-nav-item:hover svg {
+  transform: scale(1.08);
+}
+
+/* Base KPI Card Micro-Interactions */
+.kpi-card {
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1), border-color 200ms ease;
+  will-change: transform;
+}
+
+.kpi-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px -3px rgba(0, 0, 0, 0.08);
+}
+
+.kpi-card:active {
+  transform: translateY(0) scale(0.99);
+}
+
+html.dark .kpi-card:hover {
+  box-shadow: 0 10px 24px -3px rgba(0, 0, 0, 0.35);
+}
+
+/* Solid Material Card Surface */
+.material-card {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.material-card-hover:hover {
+  transform: translateY(-2px);
+  border-color: #cbd5e1;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+/* Material Button Controls */
+.material-btn {
+  padding: 0.5rem 1rem;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 0.75rem;
+  background-color: #f1f5f9;
+  color: #334155;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.material-btn:hover {
+  background-color: #e2e8f0;
+  color: #0f172a;
+}
+
+html.dark .material-btn {
+  background-color: #1e293b;
+  color: #e2e8f0;
+  border: 1px solid #334155;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+html.dark .material-btn:hover {
+  background-color: #334155;
+  color: #ffffff;
+}
+
+.material-btn-primary {
+  padding: 0.5rem 1rem;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 0.75rem;
+  background-color: #2563eb;
+  color: #ffffff;
+  border: 1px solid #3b82f6;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.material-btn-primary:hover {
+  background-color: #1d4ed8;
+}
+
+html.dark .material-btn-primary {
+  background-color: #2563eb;
+  border-color: rgba(59, 130, 246, 0.5);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+html.dark .material-btn-primary:hover {
+  background-color: #3b82f6;
+}
+
+.material-btn-success {
+  padding: 0.5rem 1rem;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 0.75rem;
+  background-color: #059669;
+  color: #ffffff;
+  border: 1px solid #10b981;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.material-btn-success:hover {
+  background-color: #047857;
+}
+
+html.dark .material-btn-success {
+  background-color: #059669;
+  border-color: rgba(16, 185, 129, 0.5);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+html.dark .material-btn-success:hover {
+  background-color: #10b981;
+}
+
+/* ==========================================================================
+   CUSTOM COMPACT SCROLLBARS
+   ========================================================================== */
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+  background: #334155;
+}
+
+html.dark ::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+/* Minimal Bottom Loading Bar Progress Transition */
+.progress-bar-fill {
+  transition: width 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ==========================================================================
+   GLOWING ORB PAGE LOADER (GPU Accelerated)
+   ========================================================================== */
+
+.loader-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 190px;
+  height: 190px;
+  min-width: 190px;
+  min-height: 190px;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 1.25em;
+  font-weight: 300;
+  letter-spacing: 0.02em;
+  color: white;
+  border-radius: 50%;
+  background-color: #000000;
+  box-shadow: 0 0 50px rgba(173, 95, 255, 0.25);
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.loader {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background-color: transparent;
+  animation: loader-rotate 2s linear infinite;
+  z-index: 0;
+  will-change: transform, box-shadow;
+  transform: translateZ(0);
+  pointer-events: none;
+}
+
+@keyframes loader-rotate {
+  0% {
+    transform: rotate(90deg) translateZ(0);
+    box-shadow:
+      0 10px 20px 0 #fff inset,
+      0 20px 30px 0 #ad5fff inset,
+      0 60px 60px 0 #471eec inset;
+  }
+
+  50% {
+    transform: rotate(270deg) translateZ(0);
+    box-shadow:
+      0 10px 20px 0 #fff inset,
+      0 20px 10px 0 #d60a47 inset,
+      0 40px 60px 0 #311e80 inset;
+  }
+
+  100% {
+    transform: rotate(450deg) translateZ(0);
+    box-shadow:
+      0 10px 20px 0 #fff inset,
+      0 20px 30px 0 #ad5fff inset,
+      0 60px 60px 0 #471eec inset;
+  }
+}
+
+.loader-letter {
+  display: inline-block;
+  opacity: 0.4;
+  transform: translateY(0);
+  animation: loader-letter-anim 2s infinite;
+  z-index: 1;
+  border-radius: 50ch;
+  border: none;
+  will-change: transform, opacity;
+  color: #ffffff;
+}
+
+.loader-letter:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.loader-letter:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+.loader-letter:nth-child(3) {
+  animation-delay: 0.2s;
+}
+
+.loader-letter:nth-child(4) {
+  animation-delay: 0.3s;
+}
+
+.loader-letter:nth-child(5) {
+  animation-delay: 0.4s;
+}
+
+.loader-letter:nth-child(6) {
+  animation-delay: 0.5s;
+}
+
+.loader-letter:nth-child(7) {
+  animation-delay: 0.6s;
+}
+
+.loader-letter:nth-child(8) {
+  animation-delay: 0.7s;
+}
+
+.loader-letter:nth-child(9) {
+  animation-delay: 0.8s;
+}
+
+.loader-letter:nth-child(10) {
+  animation-delay: 0.9s;
+}
+
+@keyframes loader-letter-anim {
+
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: translateY(0);
+  }
+
+  20% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+
+  40% {
+    opacity: 0.7;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   DAY / NIGHT ANIMATED THEME SWITCH (GPU Accelerated)
+   ========================================================================== */
+
+/* ==========================================================================
+   DAY / NIGHT ANIMATED THEME SWITCH (Silky Smooth 60/120fps GPU Composited)
+   ========================================================================== */
+
+/* The switch - the box around the slider */
+.switch {
+  display: inline-flex;
+  position: relative;
+  font-size: 14px;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  flex-shrink: 0;
+  cursor: pointer;
+  transform: translateZ(0);
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.switch:hover {
+  transform: scale(1.04) translateZ(0);
+}
+
+.switch:active {
+  transform: scale(0.96) translateZ(0);
+  transition: transform 100ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Hide default HTML checkbox */
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+  position: absolute;
+  pointer-events: none;
+}
+
+/* The slider pill track */
+.slider {
+  position: absolute;
+  cursor: pointer;
+  inset: 0;
+  background-color: #f1f5f9;
+  transition: background-color 320ms cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 320ms cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 320ms cubic-bezier(0.16, 1, 0.3, 1);
+  border-radius: 30px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+/* Base thumb / Moon layer (smoothly revealed underneath) */
+.slider::before {
+  position: absolute;
+  content: "";
+  height: var(--size-of-icon, 1.4em);
+  width: var(--size-of-icon, 1.4em);
+  border-radius: 50%;
+  left: var(--slider-offset, 0.3em);
+  top: 50%;
+  transform: translateY(-50%) translateZ(0);
+  background-color: #1e293b;
+  box-shadow: inset -3px -2px 5px -2px #818cf8, inset -10px -4px 0 0 #38bdf8, 0 2px 8px rgba(56, 189, 248, 0.2);
+  transition: transform 340ms cubic-bezier(0.34, 1.45, 0.64, 1), box-shadow 320ms ease;
+  will-change: transform;
+  z-index: 1;
+}
+
+/* Sun layer (Pink to Orange gradient) sitting directly on top */
+.slider::after {
+  position: absolute;
+  content: "";
+  height: var(--size-of-icon, 1.4em);
+  width: var(--size-of-icon, 1.4em);
+  border-radius: 50%;
+  left: var(--slider-offset, 0.3em);
+  top: 50%;
+  transform: translateY(-50%) translateZ(0);
+  background: linear-gradient(40deg, #ff0080, #ff8c00 70%);
+  box-shadow: 0 2px 10px rgba(255, 0, 128, 0.35), 0 0 14px rgba(255, 140, 0, 0.25);
+  transition: transform 340ms cubic-bezier(0.34, 1.45, 0.64, 1), opacity 260ms ease, box-shadow 260ms ease;
+  will-change: transform, opacity;
+  opacity: 1;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Checked (Night Mode) Track */
+input:checked+.slider {
+  background-color: #1e293b;
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.4);
+}
+
+/* Checked (Night Mode) Synchronous Thumb Glide with Apple Spring Overshoot */
+input:checked+.slider::before,
+input:checked+.slider::after {
+  transform: translateY(-50%) translateX(calc(var(--width-of-switch) - var(--size-of-icon) - (var(--slider-offset) * 2))) translateZ(0);
+}
+
+/* Sun layer smoothly dissolves away, seamlessly revealing the glowing crescent moon */
+input:checked+.slider::after {
+  opacity: 0;
+  box-shadow: 0 0 0 rgba(255, 0, 128, 0);
+}
+
+/* Tactile stretch feedback on press */
+.switch:active .slider::before,
+.switch:active .slider::after {
+  width: 1.55em;
+}
+
+/* ==========================================================================
+   DARK THEME GLOBAL ADAPTATIONS
+   ========================================================================== */
+
+html.dark {
+  color-scheme: dark;
+}
+
+html.dark,
+html.dark body,
+html.dark .erp-bg {
+  background-color: #0b0f19;
+}
+
+html.dark body {
+  background-color: #0b0f19;
+  color: #f1f5f9;
+}
+
+html.dark .erp-bg {
+  background-color: #0b0f19;
+}
+
+html.dark .border-slate-200,
+html.dark .border-slate-100,
+html.dark .border-slate-800 {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+html.dark .border-slate-700 {
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+html.dark .bg-slate-100 {
+  background-color: #161d2f;
+}
+
+html.dark thead,
+html.dark thead.bg-slate-100,
+html.dark thead.bg-slate-50,
+html.dark thead.bg-slate-900 {
+  background-color: #131929;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+html.dark .bg-slate-50\/80 {
+  background-color: rgba(22, 29, 47, 0.85);
+}
+
+html.dark .bg-slate-50 {
+  background-color: #161d2f;
+}
+
+html.dark .bg-slate-800 {
+  background-color: #182238;
+}
+
+html.dark .bg-slate-900 {
+  background-color: #111726;
+}
+
+html.dark .bg-white {
+  background-color: #111726;
+}
+
+html.dark .material-card {
+  background-color: #111726;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+html.dark .kpi-card {
+  background-color: #111726 !important;
+  border-color: rgba(255, 255, 255, 0.10) !important;
+}
+
+html.dark .kpi-card .text-slate-500,
+html.dark .kpi-card .text-slate-400,
+html.dark .kpi-card .text-slate-700 {
+  color: #94a3b8 !important;
+}
+
+html.dark .kpi-card .text-slate-900,
+html.dark .kpi-card .text-slate-100 {
+  color: #ffffff !important;
+}
+
+html.dark .text-slate-900,
+html.dark .text-slate-800 {
+  color: #f8fafc;
+}
+
+html.dark .text-slate-700 {
+  color: #e2e8f0;
+}
+
+html.dark .text-slate-600 {
+  color: #cbd5e1;
+}
+
+html.dark .text-slate-500 {
+  color: #94a3b8;
+}
+
+html.dark .hover\:bg-slate-100:hover,
+html.dark .hover\:bg-slate-50:hover,
+html.dark .hover\:bg-slate-800\/30:hover {
+  background-color: #1a2337;
+}
+
+/* ==========================================================================
+   HIGH-PERFORMANCE MATRIX & VRR (60Hz, 74.5Hz, 100Hz, 165Hz) FRAME PACING RULES
+   ========================================================================== */
+
+:root {
+  --vrr-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --vrr-fast: 150ms;
+  --vrr-norm: 250ms;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* GPU-optimized scroll containers for 1:1 hardware input tracking (no laggy smooth-scroll rubberbanding) */
+.smooth-scroll-container {
+  overflow-y: auto;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+/* Isolated Render Surfaces for 60-165Hz VRR Panels */
+.vrr-surface {
+  contain: layout style paint;
+}
+
+.matrix-table-container {
+  overscroll-behavior: contain;
+}
+
+.matrix-row {
+  content-visibility: auto;
+  contain-intrinsic-size: 0 44px;
+}
+
+.contain-content {
+  contain: content;
+}
+
+/* Hardware-accelerate transform & opacity animations */
+.gpu-accel,
+.transform-gpu {
+  transform: translateZ(0);
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+/* Crisp 150ms-200ms cubic-bezier transitions for buttery frame pacing */
+.snappy-transition {
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), opacity 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* High-refresh scrollbar optimization (zero layout reflow on drag) */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.3);
+  border-radius: 9999px;
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.6);
+}
+
+html.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* ==========================================================================
+   PROFILE PANEL SLIDE-IN ANIMATION
+   ========================================================================== */
+
+@keyframes profileSlideIn {
+  from {
+    transform: translate3d(100%, 0, 0);
+    opacity: 0;
+  }
+
+  to {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+}
+
+/* ==========================================================================
+   APPLE-GRADE RADIAL VIEW TRANSITION (100% Brave & Chromium Native)
+   "Dark mode comes in and light mode goes out" - 120 FPS Native GPU Composited
+   ========================================================================== */
+
+::view-transition-image-pair(root) {
+  isolation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+  display: block;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  will-change: clip-path;
+}
+
+/* Symmetric Ripple Architecture (Light <-> Dark identical bloom):
+   The incoming (new) theme snapshot is ALWAYS elevated to top (z-index: 99999)
+   and smoothly expands outward from the switch center with zero clipping artifacts */
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 99999;
+  clip-path: circle(0px at var(--theme-x, 50%) var(--theme-y, 50%));
+}
+
+/* Prevent intermediate DOM transitions during View Transition snapshot capture,
+   except for the active neumorphic switch which maintains its own fluid 60/120 FPS timeline */
+html.theme-transitioning *:not(.neumorphic-container):not(.neumorphic-switch):not(.neumorphic-indicator):not(.neumorphic-button):not(.neumorphic-button *),
+html.theme-transitioning *:not(.neumorphic-container):not(.neumorphic-switch):not(.neumorphic-indicator):not(.neumorphic-button):not(.neumorphic-button *)::before,
+html.theme-transitioning *:not(.neumorphic-container):not(.neumorphic-switch):not(.neumorphic-indicator):not(.neumorphic-button):not(.neumorphic-button *)::after {
+  transition: none !important;
+}
+
+/* ==========================================================================
+   HIGH-REFRESH (60Hz / 75Hz / 100Hz / 144Hz+) VIEW TRANSITIONS FOR SWITCH
+   Synchronized at 280ms with Apple-grade continuous GPU acceleration
+   ========================================================================== */
+
+/* Active switch track stays in place and cross-fades seamlessly */
+::view-transition-group(active-switch-track) {
+  z-index: 1000001 !important;
+  animation-duration: 280ms !important;
+  animation-timing-function: cubic-bezier(0.2, 0.9, 0.3, 1) !important;
+  border-radius: 9999px !important;
+  overflow: hidden !important;
+}
+
+::view-transition-old(active-switch-track),
+::view-transition-new(active-switch-track) {
+  mix-blend-mode: normal !important;
+  backface-visibility: hidden !important;
+  -webkit-backface-visibility: hidden !important;
+  animation-duration: 280ms !important;
+  animation-timing-function: cubic-bezier(0.2, 0.9, 0.3, 1) !important;
+}
+
+::view-transition-old(active-switch-track) {
+  animation-name: vt-fade-out !important;
+}
+
+::view-transition-new(active-switch-track) {
+  animation-name: vt-fade-in !important;
+}
+
+/* Active switch thumb translates across as a solid physical 3D knob (zero ghosting) */
+::view-transition-group(active-switch-thumb) {
+  z-index: 1000002 !important;
+  animation-duration: 280ms !important;
+  animation-timing-function: cubic-bezier(0.2, 0.9, 0.3, 1) !important;
+  border-radius: 100px !important;
+}
+
+::view-transition-old(active-switch-thumb) {
+  display: none !important;
+}
+
+::view-transition-new(active-switch-thumb) {
+  animation: none !important;
+  opacity: 1 !important;
+  mix-blend-mode: normal !important;
+  backface-visibility: hidden !important;
+  -webkit-backface-visibility: hidden !important;
+}
+
+@keyframes vt-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes vt-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+
+/* ==========================================================================
+   macOS "GOLDEN GATE" LIQUID GLASS SYSTEM
+   ========================================================================== */
+
+.golden-gate-glass {
+  backdrop-filter: blur(28px) saturate(190%) contrast(102%);
+  -webkit-backdrop-filter: blur(28px) saturate(190%) contrast(102%);
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 
+    0 16px 40px -8px rgba(0, 0, 0, 0.10),
+    0 4px 12px -2px rgba(0, 0, 0, 0.05),
+    inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1.5px 2px 0 rgba(0, 0, 0, 0.06);
+}
+
+html.dark .golden-gate-glass {
+  background: rgba(11, 16, 29, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 
+    0 20px 50px -8px rgba(0, 0, 0, 0.75),
+    0 6px 20px -2px rgba(0, 0, 0, 0.5),
+    inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.25),
+    inset 0 -1.5px 2px 0 rgba(0, 0, 0, 0.55);
+}
+
+.golden-gate-molten-sapphire,
+.theme-molten-pill {
+  background: var(--theme-pill-gradient, linear-gradient(135deg, #3b82f6 0%, #2563eb 55%, #1d4ed8 100%));
+  box-shadow: 
+    0 8px 24px -3px var(--theme-accent-glow, rgba(37, 99, 235, 0.55)),
+    0 2px 8px 0 rgba(0, 0, 0, 0.2),
+    inset 0 1.5px 1.5px 0 rgba(255, 255, 255, 0.65),
+    inset 0 -1.5px 2px 0 rgba(255, 255, 255, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+html.dark .golden-gate-molten-sapphire,
+html.dark .theme-molten-pill {
+  background: var(--theme-pill-gradient, linear-gradient(135deg, #3b82f6 0%, #2563eb 55%, #1e40af 100%));
+  box-shadow: 
+    0 10px 28px -3px var(--theme-accent-glow, rgba(37, 99, 235, 0.65)),
+    0 3px 10px 0 rgba(0, 0, 0, 0.4),
+    inset 0 1.5px 1.5px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -1.5px 2px 0 rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+/* ==========================================================================
+   DYNAMIC APP-WIDE THEME UTILITIES
+   ========================================================================== */
+
+.text-theme-accent {
+  color: var(--theme-accent-primary, #304FFE);
+}
+html.dark .text-theme-accent {
+  color: var(--theme-accent-light, #60a5fa);
+}
+
+.bg-theme-accent {
+  background-color: var(--theme-accent-primary, #304FFE);
+}
+
+.border-theme-accent {
+  border-color: var(--theme-accent-primary, #304FFE);
+}
+
+.border-theme-accent-subtle {
+  border-color: var(--theme-accent-glow-subtle, rgba(48, 79, 254, 0.2));
+}
+
+.theme-hero-card {
+  background: var(--theme-hero-gradient, linear-gradient(135deg, #03091e 0%, #09226e 45%, #1e46c7 80%, #2563eb 100%)) !important;
+}
+
+.theme-accent-badge {
+  background-color: var(--theme-badge-bg);
+  border: 1px solid var(--theme-badge-border);
+  color: var(--theme-badge-text);
+}
+
+/* ==========================================================================
+   UIVERSE NEUMORPHIC 3D TOGGLE SWITCH
+   ========================================================================== */
+
+.neumorphic-container {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  --hue: 220deg;
+  --width: 3.6rem;
+  --accent-hue: 28deg;
+  --duration: 0.28s;
+  --easing: cubic-bezier(0.2, 0.9, 0.3, 1);
+  --s-sm: calc(var(--width) * 0.015);
+  --s-md: calc(var(--width) * 0.04);
+  --s-lg: calc(var(--width) * 0.08);
+  --s-xl: calc(var(--width) * 0.13);
+  vertical-align: middle;
+  user-select: none;
+  -webkit-user-select: none;
+  contain: layout paint;
+}
+
+/* Sizing Modifiers */
+.neumorphic-container.size-xs {
+  --width: 3.1rem;
+}
+.neumorphic-container.size-sm {
+  --width: 3.6rem;
+}
+.neumorphic-container.size-md {
+  --width: 5.5rem;
+}
+.neumorphic-container.size-lg {
+  --width: 9rem;
+}
+
+/* Hidden Accessible Checkbox */
+.neumorphic-togglesw {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Outer Neumorphic Track */
+.neumorphic-switch {
+  position: relative;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  width: var(--width);
+  height: calc(var(--width) / 2.3);
+  border-radius: var(--width);
+  background: hsl(var(--hue) 20% 89%);
+  box-shadow: inset var(--s-md) var(--s-md) var(--s-md) hsl(var(--hue) 20% 76%),
+    inset calc(-1 * var(--s-md)) calc(-1 * var(--s-md)) var(--s-md) hsl(var(--hue) 20% 96%);
+  transition: background var(--duration) var(--easing), box-shadow var(--duration) var(--easing);
+  outline: none;
+  contain: paint;
+}
+
+.neumorphic-switch:focus-visible {
+  box-shadow: inset var(--s-md) var(--s-md) var(--s-md) hsl(var(--hue) 20% 76%),
+    inset calc(-1 * var(--s-md)) calc(-1 * var(--s-md)) var(--s-md) hsl(var(--hue) 20% 96%),
+    0 0 0 2px hsl(var(--accent-hue) 90% 50% / 60%);
+}
+
+/* Dual Recessed Indicators */
+.neumorphic-indicator {
+  content: '';
+  position: absolute;
+  width: 38%;
+  height: 56%;
+  pointer-events: none;
+  will-change: opacity, transform;
+  transform: translateZ(0);
+  transition: opacity var(--duration) var(--easing), transform var(--duration) var(--easing);
+  box-shadow: inset 0 0 2px hsl(var(--hue) 20% 15% / 60%),
+    inset 0 0 3px 2px hsl(var(--hue) 20% 15% / 60%),
+    inset 0 0 5px 2px hsl(var(--hue) 20% 45% / 60%);
+}
+
+.neumorphic-indicator.left {
+  --hue: var(--accent-hue);
+  overflow: hidden;
+  left: 9%;
+  border-radius: 100px 0 0 100px;
+  background: linear-gradient(
+    180deg,
+    hsl(calc(var(--accent-hue) + 20deg) 95% 80%) 10%,
+    hsl(calc(var(--accent-hue) + 20deg) 100% 60%) 30%,
+    hsl(var(--accent-hue) 90% 50%) 60%,
+    hsl(var(--accent-hue) 90% 60%) 75%,
+    hsl(var(--accent-hue) 90% 50%)
+  );
+}
+
+.neumorphic-indicator.left::after {
+  content: '';
+  position: absolute;
+  opacity: 0.6;
+  width: 100%;
+  height: 100%;
+}
+
+.neumorphic-indicator.right {
+  right: 9%;
+  border-radius: 0 100px 100px 0;
+  background-image: linear-gradient(
+    180deg,
+    hsl(var(--hue) 20% 95%),
+    hsl(var(--hue) 20% 65%) 60%,
+    hsl(var(--hue) 20% 70%) 70%,
+    hsl(var(--hue) 20% 65%)
+  );
+}
+
+/* Sliding 3D Tactile Button Knob - 100% GPU Hardware Accelerated */
+.neumorphic-button {
+  position: absolute;
+  z-index: 2;
+  width: 53%;
+  height: 80%;
+  left: 6%;
+  border-radius: 100px;
+  background-image: linear-gradient(
+    160deg,
+    hsl(var(--hue) 20% 96%) 40%,
+    hsl(var(--hue) 20% 70%) 75%
+  );
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  contain: layout paint;
+  transition: transform var(--duration) var(--easing);
+  box-shadow: 1px 1px 2px hsl(var(--hue) 18% 45% / 70%),
+    2px 3px 5px hsl(var(--hue) 18% 45% / 40%),
+    calc(var(--s-md)) calc(var(--s-lg)) calc(var(--s-md)) hsl(var(--hue) 18% 45% / 35%);
+}
+
+.neumorphic-button::before,
+.neumorphic-button::after {
+  content: '';
+  position: absolute;
+  top: 10%;
+  width: 41%;
+  height: 80%;
+  border-radius: 100%;
+  pointer-events: none;
+}
+
+.neumorphic-button::before {
+  left: 5%;
+  box-shadow: inset 1px 1px 2px hsl(var(--hue) 20% 88%);
+  background-image: linear-gradient(-50deg, hsl(var(--hue) 20% 96%) 20%, hsl(var(--hue) 20% 85%) 80%);
+}
+
+.neumorphic-button::after {
+  right: 5%;
+  box-shadow: inset 1px 1px 3px hsl(var(--hue) 20% 72%);
+  background-image: linear-gradient(-50deg, hsl(var(--hue) 20% 96%) 20%, hsl(var(--hue) 20% 78%) 80%);
+}
+
+/* Checked States - Fluid Subpixel GPU Glide (280ms) */
+.neumorphic-togglesw:checked ~ .neumorphic-button {
+  transform: translate3d(66%, 0, 0);
+}
+
+.neumorphic-togglesw:not(:checked) ~ .neumorphic-indicator.left,
+.neumorphic-togglesw:checked ~ .neumorphic-indicator.right {
+  box-shadow: inset 0 0 calc(var(--s-sm) * 2) hsl(var(--hue) 20% 15% / 100%),
+    inset var(--s-lg) var(--s-lg) var(--s-md) hsl(var(--hue) 20% 15% / 100%),
+    inset var(--s-lg) var(--s-lg) calc(var(--s-lg) * 1.2) hsl(var(--hue) 20% 45% / 100%);
+}
+
+/* ==========================================================================
+   DARK MODE ADAPTATION FOR NEUMORPHIC SWITCH
+   ========================================================================== */
+
+html.dark .neumorphic-container {
+  --hue: 222deg;
+  --accent-hue: 198deg;
+}
+
+html.dark .neumorphic-switch {
+  background: hsl(var(--hue) 28% 12%);
+  box-shadow: inset var(--s-md) var(--s-md) var(--s-md) hsl(var(--hue) 35% 7%),
+    inset calc(-1 * var(--s-md)) calc(-1 * var(--s-md)) var(--s-md) hsl(var(--hue) 22% 20%);
+}
+
+html.dark .neumorphic-switch:focus-visible {
+  box-shadow: inset var(--s-md) var(--s-md) var(--s-md) hsl(var(--hue) 35% 7%),
+    inset calc(-1 * var(--s-md)) calc(-1 * var(--s-md)) var(--s-md) hsl(var(--hue) 22% 20%),
+    0 0 0 2px hsl(var(--accent-hue) 95% 55% / 70%);
+}
+
+html.dark .neumorphic-indicator {
+  box-shadow: inset 0 0 2px hsl(var(--hue) 30% 6% / 90%),
+    inset 0 0 3px 2px hsl(var(--hue) 30% 6% / 90%),
+    inset 0 0 5px 2px hsl(var(--hue) 30% 25% / 80%);
+}
+
+html.dark .neumorphic-indicator.left {
+  background: linear-gradient(
+    180deg,
+    hsl(calc(var(--accent-hue) + 15deg) 95% 70%) 10%,
+    hsl(var(--accent-hue) 100% 55%) 30%,
+    hsl(var(--accent-hue) 95% 42%) 60%,
+    hsl(var(--accent-hue) 90% 50%) 75%,
+    hsl(var(--accent-hue) 85% 40%)
+  );
+}
+
+html.dark .neumorphic-indicator.right {
+  background-image: linear-gradient(
+    180deg,
+    hsl(var(--hue) 22% 32%),
+    hsl(var(--hue) 22% 16%) 60%,
+    hsl(var(--hue) 22% 20%) 70%,
+    hsl(var(--hue) 22% 15%)
+  );
+}
+
+html.dark .neumorphic-button {
+  background-image: linear-gradient(
+    160deg,
+    hsl(var(--hue) 22% 30%) 35%,
+    hsl(var(--hue) 22% 17%) 75%
+  );
+  box-shadow: 1px 1px 2px hsl(var(--hue) 40% 5% / 85%),
+    2px 3px 6px hsl(var(--hue) 40% 5% / 60%),
+    calc(var(--s-md)) calc(var(--s-lg)) calc(var(--s-md)) hsl(var(--hue) 40% 5% / 50%);
+}
+
+html.dark .neumorphic-button::before {
+  box-shadow: inset 1px 1px 2px hsl(var(--hue) 22% 38%);
+  background-image: linear-gradient(-50deg, hsl(var(--hue) 22% 34%) 20%, hsl(var(--hue) 22% 20%) 80%);
+}
+
+html.dark .neumorphic-button::after {
+  box-shadow: inset 1px 1px 3px hsl(var(--hue) 22% 28%);
+  background-image: linear-gradient(-50deg, hsl(var(--hue) 22% 32%) 20%, hsl(var(--hue) 22% 18%) 80%);
+}
+
+html.dark .neumorphic-togglesw:not(:checked) ~ .neumorphic-indicator.left,
+html.dark .neumorphic-togglesw:checked ~ .neumorphic-indicator.right {
+  box-shadow: inset 0 0 calc(var(--s-sm) * 2) hsl(var(--hue) 35% 6% / 100%),
+    inset var(--s-lg) var(--s-lg) var(--s-md) hsl(var(--hue) 35% 6% / 100%),
+    inset var(--s-lg) var(--s-lg) calc(var(--s-lg) * 1.2) hsl(var(--hue) 30% 25% / 100%);
+}
+
+/* ==========================================================================
+   APPLE-STYLE GLASSMORPHIC SALARY CALCULATOR BUBBLE (.gs-*)
+   ========================================================================== */
+
+.gs-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  backdrop-filter: blur(22px) saturate(190%);
+  -webkit-backdrop-filter: blur(22px) saturate(190%);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.86) 0%, rgba(244, 247, 255, 0.72) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 8px 24px -6px rgba(15, 23, 42, 0.14),
+    0 2px 8px -2px rgba(48, 79, 254, 0.12),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.95),
+    inset 0 -1px 1.5px rgba(15, 23, 42, 0.06);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms ease, background 180ms ease, opacity 120ms ease;
+  will-change: transform, opacity;
+}
+
+.gs-pill:hover {
+  transform: translateY(-1px) scale(1.015);
+  box-shadow:
+    0 12px 28px -6px rgba(48, 79, 254, 0.22),
+    0 4px 12px -2px rgba(15, 23, 42, 0.12),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 1),
+    inset 0 -1px 1.5px rgba(15, 23, 42, 0.08);
+}
+
+.gs-pill:active {
+  transform: scale(0.975);
+}
+
+html.dark .gs-pill {
+  background: linear-gradient(180deg, rgba(28, 38, 62, 0.82) 0%, rgba(16, 22, 38, 0.76) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 10px 28px -6px rgba(0, 0, 0, 0.6),
+    0 2px 10px -2px rgba(59, 130, 246, 0.2),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.22),
+    inset 0 -1.5px 2px rgba(0, 0, 0, 0.45);
+}
+
+html.dark .gs-pill:hover {
+  box-shadow:
+    0 14px 32px -6px rgba(0, 0, 0, 0.72),
+    0 4px 14px -2px rgba(96, 165, 250, 0.28),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.28),
+    inset 0 -1.5px 2px rgba(0, 0, 0, 0.5);
+}
+
+@keyframes gs-pill-settle {
+  0% {
+    transform: scale(1);
+    box-shadow:
+      0 8px 24px -6px rgba(15, 23, 42, 0.14),
+      0 0 0 0 rgba(48, 79, 254, 0.28),
+      inset 0 1.5px 1px rgba(255, 255, 255, 0.95);
+  }
+  38% {
+    transform: scale(1.025);
+    box-shadow:
+      0 12px 28px -6px rgba(48, 79, 254, 0.24),
+      0 0 0 5px rgba(48, 79, 254, 0.14),
+      inset 0 1.5px 1px rgba(255, 255, 255, 1);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow:
+      0 8px 24px -6px rgba(15, 23, 42, 0.14),
+      0 0 0 0 rgba(48, 79, 254, 0),
+      inset 0 1.5px 1px rgba(255, 255, 255, 0.95);
+  }
+}
+
+html.dark .gs-pill--settling {
+  animation: gs-pill-settle-dark 450ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes gs-pill-settle-dark {
+  0% {
+    transform: scale(1);
+    box-shadow:
+      0 10px 28px -6px rgba(0, 0, 0, 0.6),
+      0 0 0 0 rgba(96, 165, 250, 0.35),
+      inset 0 1.5px 1px rgba(255, 255, 255, 0.22);
+  }
+  38% {
+    transform: scale(1.025);
+    box-shadow:
+      0 14px 32px -6px rgba(59, 130, 246, 0.32),
+      0 0 0 5px rgba(96, 165, 250, 0.18),
+      inset 0 1.5px 1px rgba(255, 255, 255, 0.32);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow:
+      0 10px 28px -6px rgba(0, 0, 0, 0.6),
+      0 0 0 0 rgba(96, 165, 250, 0),
+      inset 0 1.5px 1px rgba(255, 255, 255, 0.22);
+  }
+}
+
+.gs-pill--settling {
+  animation: gs-pill-settle 450ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes gs-ask-pop {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.72;
+  }
+  45% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.gs-ask-pop {
+  animation: gs-ask-pop 340ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.gs-backdrop {
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  background: rgba(15, 23, 42, 0.28);
+}
+
+html.dark .gs-backdrop {
+  background: rgba(3, 7, 18, 0.56);
+}
+
+.gs-window {
+  border-radius: 28px;
+  backdrop-filter: blur(30px) saturate(195%);
+  -webkit-backdrop-filter: blur(30px) saturate(195%);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(244, 247, 254, 0.88) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 12px 32px -12px rgba(15, 23, 42, 0.16),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.98),
+    inset 0 -1.5px 2px rgba(15, 23, 42, 0.04);
+  will-change: clip-path, box-shadow, opacity;
+}
+
+html.dark .gs-window {
+  background: linear-gradient(180deg, rgba(17, 24, 42, 0.92) 0%, rgba(11, 15, 27, 0.9) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow:
+    0 16px 40px -12px rgba(0, 0, 0, 0.65),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.2),
+    inset 0 -1.5px 2px rgba(0, 0, 0, 0.5);
+}
+
+.gs-ghost {
+  position: fixed;
+  pointer-events: none;
+  border-radius: 28px;
+  transform-origin: top left;
+  backdrop-filter: blur(26px) saturate(190%);
+  -webkit-backdrop-filter: blur(26px) saturate(190%);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(244, 247, 254, 0.84) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow:
+    0 24px 60px -12px rgba(15, 23, 42, 0.24),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.95);
+  will-change: transform, border-radius, opacity;
+}
+
+html.dark .gs-ghost {
+  background: linear-gradient(180deg, rgba(20, 29, 50, 0.9) 0%, rgba(11, 15, 27, 0.86) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 28px 68px -12px rgba(0, 0, 0, 0.78),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.2);
+}
+
+.gs-selection-hl {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(48, 79, 254, 0.11) 0%, rgba(59, 130, 246, 0.06) 100%);
+  border: 1.5px solid rgba(48, 79, 254, 0.36);
+  box-shadow:
+    0 6px 18px -6px rgba(48, 79, 254, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  pointer-events: none;
+  transition: transform 180ms cubic-bezier(0.2, 0.9, 0.25, 1), height 180ms cubic-bezier(0.2, 0.9, 0.25, 1);
+  will-change: transform, height;
+}
+
+html.dark .gs-selection-hl {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.22) 0%, rgba(37, 99, 235, 0.12) 100%);
+  border: 1.5px solid rgba(96, 165, 250, 0.45);
+  box-shadow:
+    0 8px 22px -6px rgba(37, 99, 235, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+@keyframes gs-row-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.gs-row-enter {
+  animation: gs-row-fade-in 260ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  animation-delay: var(--gs-delay, 0ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gs-pill,
+  .gs-selection-hl {
+    transition: none !important;
+  }
+  .gs-pill--settling,
+  .gs-ask-pop,
+  .gs-row-enter {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Autocrat AMS – Role-Based Access Control (RBAC) Guide</title>
+  <style>
+    /* ===== Print-optimized PDF-ready stylesheet ===== */
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+    :root {
+      --primary: #28267f;
+      --primary-light: #3d3ba8;
+      --accent: #c23126;
+      --accent-light: #e84d42;
+      --bg: #ffffff;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --surface: #f8fafc;
+      --surface-alt: #f1f5f9;
+      --green: #16a34a;
+      --amber: #d97706;
+      --blue: #2563eb;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.7;
+      font-size: 11pt;
+      padding: 0;
+    }
+
+    /* Page setup for PDF printing */
+    @page {
+      size: A4;
+      margin: 18mm 20mm 20mm 20mm;
+    }
+
+    @media print {
+      body { padding: 0; font-size: 10pt; }
+      .page-break { page-break-before: always; }
+      .no-print { display: none !important; }
+      .container { max-width: 100%; padding: 0; box-shadow: none; }
+      header { border-radius: 0; }
+      table { font-size: 9pt; }
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ===== Header / Cover ===== */
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, #1a185c 60%, var(--accent) 100%);
+      color: #fff;
+      padding: 48px 40px 40px;
+      border-radius: 0 0 12px 12px;
+      margin-bottom: 36px;
+      position: relative;
+      overflow: hidden;
+    }
+    header::before {
+      content: '';
+      position: absolute;
+      top: -40px; right: -40px;
+      width: 200px; height: 200px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.04);
+    }
+    header .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 9pt;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    header h1 {
+      font-size: 26pt;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 8px;
+      letter-spacing: -0.5px;
+    }
+    header .subtitle {
+      font-size: 12pt;
+      opacity: 0.85;
+      font-weight: 400;
+      margin-bottom: 24px;
+    }
+    header .meta {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      font-size: 9pt;
+      opacity: 0.7;
+    }
+    header .meta span { display: flex; align-items: center; gap: 6px; }
+
+    /* ===== Section styling ===== */
+    section {
+      margin-bottom: 32px;
+    }
+
+    h2 {
+      font-size: 16pt;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--primary);
+      letter-spacing: -0.3px;
+    }
+
+    h3 {
+      font-size: 12pt;
+      font-weight: 600;
+      color: var(--text);
+      margin: 20px 0 8px;
+    }
+
+    p {
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+
+    /* ===== Tables ===== */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 20px;
+      font-size: 10pt;
+    }
+    thead th {
+      background: var(--primary);
+      color: #fff;
+      padding: 10px 14px;
+      text-align: left;
+      font-weight: 600;
+      font-size: 9pt;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    thead th:first-child { border-radius: 6px 0 0 0; }
+    thead th:last-child { border-radius: 0 6px 0 0; }
+    tbody td {
+      padding: 9px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    tbody tr:nth-child(even) { background: var(--surface); }
+    tbody tr:hover { background: #eef2ff; }
+
+    /* ===== Role badges ===== */
+    .role-badge {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 12px;
+      font-size: 8.5pt;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+    .role-admin { background: #fef3c7; color: #92400e; border: 1px solid #fbbf24; }
+    .role-hr { background: #dbeafe; color: #1e40af; border: 1px solid #60a5fa; }
+    .role-hod { background: #e0e7ff; color: #3730a3; border: 1px solid #818cf8; }
+    .role-employee { background: #dcfce7; color: #166534; border: 1px solid #4ade80; }
+
+    /* ===== Info boxes ===== */
+    .info-box {
+      padding: 14px 18px;
+      border-radius: 8px;
+      margin: 14px 0;
+      font-size: 10pt;
+      line-height: 1.6;
+    }
+    .info-box.note {
+      background: #eff6ff;
+      border-left: 4px solid var(--blue);
+      color: #1e40af;
+    }
+    .info-box.warning {
+      background: #fef3c7;
+      border-left: 4px solid var(--amber);
+      color: #92400e;
+    }
+    .info-box.important {
+      background: #fef2f2;
+      border-left: 4px solid var(--accent);
+      color: #991b1b;
+    }
+    .info-box.success {
+      background: #f0fdf4;
+      border-left: 4px solid var(--green);
+      color: #166534;
+    }
+    .info-box strong { font-weight: 700; }
+
+    /* ===== Code/mono snippets ===== */
+    code {
+      font-family: 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
+      background: var(--surface-alt);
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 9.5pt;
+      color: var(--primary);
+      border: 1px solid var(--border);
+    }
+
+    /* ===== Flow diagram ===== */
+    .flow-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      margin: 20px 0;
+      flex-wrap: wrap;
+    }
+    .flow-step {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 18px;
+      text-align: center;
+      min-width: 120px;
+      font-size: 9.5pt;
+    }
+    .flow-step .step-num {
+      display: block;
+      font-size: 8pt;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+    .flow-step .step-label {
+      font-weight: 600;
+      color: var(--text);
+    }
+    .flow-arrow {
+      font-size: 18pt;
+      color: var(--primary);
+      padding: 0 6px;
+      font-weight: 700;
+    }
+
+    /* ===== Permission matrix checkmarks ===== */
+    .check { color: var(--green); font-weight: 700; font-size: 13pt; }
+    .cross { color: #dc2626; font-weight: 700; font-size: 11pt; }
+
+    /* ===== Hierarchy visual ===== */
+    .hierarchy {
+      margin: 16px 0 20px 0;
+    }
+    .hierarchy-level {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 16px;
+      margin: 4px 0;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+    .hierarchy-level.l0 { background: #fef3c7; border: 1px solid #fbbf24; margin-left: 0; }
+    .hierarchy-level.l1 { background: #dbeafe; border: 1px solid #60a5fa; margin-left: 30px; }
+    .hierarchy-level.l2 { background: #e0e7ff; border: 1px solid #818cf8; margin-left: 60px; }
+    .hierarchy-level.l3 { background: #dcfce7; border: 1px solid #4ade80; margin-left: 90px; }
+    .hierarchy-level .level-icon { font-size: 16pt; }
+    .hierarchy-level .level-text { font-size: 10pt; }
+    .hierarchy-level .level-desc {
+      font-size: 9pt;
+      font-weight: 400;
+      color: var(--text-muted);
+      margin-left: auto;
+    }
+
+    /* ===== List styling ===== */
+    ul, ol {
+      margin: 8px 0 14px 22px;
+    }
+    li {
+      margin-bottom: 5px;
+    }
+
+    /* ===== Footer ===== */
+    footer {
+      margin-top: 48px;
+      padding: 20px 0;
+      border-top: 2px solid var(--border);
+      text-align: center;
+      font-size: 9pt;
+      color: var(--text-muted);
+    }
+
+    /* ===== Print button (screen only) ===== */
+    .print-btn {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 14px 24px;
+      border-radius: 12px;
+      font-size: 10pt;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(40,38,127,0.3);
+      transition: all 0.2s ease;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .print-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(40,38,127,0.4); }
+  </style>
+</head>
+<body>
+
+  <!-- ===== COVER HEADER ===== -->
+  <header>
+    <div class="container">
+      <div class="badge">📋 Internal Document — Confidential</div>
+      <h1>Role-Based Access Control<br />& Security Guide</h1>
+      <p class="subtitle">Autocrat Attendance & Leave Management System (AMS-AE)</p>
+      <div class="meta">
+        <span>📅 Document Date: September 2026</span>
+        <span>🏢 Autocrat Engineers India Pvt. Ltd.</span>
+        <span>🔖 Version 1.0</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <!-- ===== 1. OVERVIEW ===== -->
+    <section>
+      <h2>1. Overview</h2>
+      <p>
+        The Autocrat Attendance & Leave Management System (AMS-AE) implements a <strong>Role-Based Access Control (RBAC)</strong> architecture to govern who can access what features within the application. This ensures that sensitive operations — such as payroll exports, leave management, and system configuration — are restricted to authorized personnel only.
+      </p>
+      <p>
+        Each user is assigned one or more <strong>roles</strong> upon login. The system determines the user's <strong>primary role</strong> (highest privilege) and renders the appropriate dashboard view. Permissions are checked at both the UI level (conditional rendering) and the application logic level (permission gates).
+      </p>
+
+      <div class="info-box note">
+        <strong>ℹ️ Key Principle:</strong> Higher-privilege roles automatically inherit all permissions of lower-privilege roles. An ADMIN can do everything an HR, HOD, or EMPLOYEE can do.
+      </div>
+    </section>
+
+    <!-- ===== 2. ROLE HIERARCHY ===== -->
+    <section>
+      <h2>2. Role Hierarchy</h2>
+      <p>The system defines four roles, ordered from highest privilege to lowest:</p>
+
+      <div class="hierarchy">
+        <div class="hierarchy-level l0">
+          <span class="level-icon">🛡️</span>
+          <span class="level-text">ADMIN (Superuser)</span>
+          <span class="level-desc">Full system control, settings, user management</span>
+        </div>
+        <div class="hierarchy-level l1">
+          <span class="level-icon">📋</span>
+          <span class="level-text">HR (Human Resources)</span>
+          <span class="level-desc">Leave management, payroll, master data</span>
+        </div>
+        <div class="hierarchy-level l2">
+          <span class="level-icon">👥</span>
+          <span class="level-text">HOD (Head of Department)</span>
+          <span class="level-desc">Team views, department reports, leave approvals</span>
+        </div>
+        <div class="hierarchy-level l3">
+          <span class="level-icon">👤</span>
+          <span class="level-text">EMPLOYEE</span>
+          <span class="level-desc">Personal attendance, punch records, profile</span>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Role</th>
+            <th>Code</th>
+            <th>Description</th>
+            <th>Dashboard View</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="role-badge role-admin">ADMIN</span></td>
+            <td><code>UserRole.ADMIN</code></td>
+            <td>Full administrative control. Can manage all system settings, edit rules, manage user privileges, and access all data across all departments.</td>
+            <td>Full Admin Dashboard with all tabs, export tools, settings, and master data controls</td>
+          </tr>
+          <tr>
+            <td><span class="role-badge role-hr">HR</span></td>
+            <td><code>UserRole.HR</code></td>
+            <td>Access to HR-specific functions including leave management, payroll data exports, and master employee data. Cannot change system rules.</td>
+            <td>Admin Dashboard (without system-level settings)</td>
+          </tr>
+          <tr>
+            <td><span class="role-badge role-hod">HOD</span></td>
+            <td><code>UserRole.HOD</code></td>
+            <td>Department-level oversight. Can view team attendance, approve leaves for their department, and access department reports.</td>
+            <td>Admin Dashboard (with team/department focus)</td>
+          </tr>
+          <tr>
+            <td><span class="role-badge role-employee">EMPLOYEE</span></td>
+            <td><code>UserRole.EMPLOYEE</code></td>
+            <td>Standard employee access. Can view personal attendance history, punch records, leave balances, and manage their own profile.</td>
+            <td>Employee View (personal dashboard only)</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ===== 3. USER ASSIGNMENTS ===== -->
+    <section class="page-break">
+      <h2>3. Current User Assignments</h2>
+      <p>Below is the list of all registered users with their role assignments, login credentials, and departments.</p>
+
+      <h3>3.1 Superusers (ADMIN)</h3>
+      <p>Superusers have <strong>all four roles</strong> assigned. They have unrestricted access to every feature in the system.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Work Email</th>
+            <th>Emp ID</th>
+            <th>Department</th>
+            <th>Roles</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Swathi A</strong></td>
+            <td><code>swathi@autocratengineers.in</code></td>
+            <td>44</td>
+            <td>20-Admin</td>
+            <td>
+              <span class="role-badge role-admin">Admin</span>
+              <span class="role-badge role-hr">HR</span>
+              <span class="role-badge role-hod">HOD</span>
+              <span class="role-badge role-employee">Emp</span>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Bala (Balachander R)</strong></td>
+            <td><code>bala@autocratengineers.in</code></td>
+            <td>884</td>
+            <td>20-Admin</td>
+            <td>
+              <span class="role-badge role-admin">Admin</span>
+              <span class="role-badge role-hr">HR</span>
+              <span class="role-badge role-hod">HOD</span>
+              <span class="role-badge role-employee">Emp</span>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Mervin Ezekiel V</strong></td>
+            <td><code>mvp@autocratengineers.in</code></td>
+            <td>2011</td>
+            <td>23-IT</td>
+            <td>
+              <span class="role-badge role-admin">Admin</span>
+              <span class="role-badge role-hr">HR</span>
+              <span class="role-badge role-hod">HOD</span>
+              <span class="role-badge role-employee">Emp</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>3.2 HR Personnel</h3>
+      <p>HR users have <strong>HR + HOD + EMPLOYEE</strong> roles. They manage leaves, payroll exports, and have department oversight.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Work Email</th>
+            <th>Emp ID</th>
+            <th>Department</th>
+            <th>Roles</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>K AnuRaj</strong></td>
+            <td><code>anuraj@autocratengineers.in</code></td>
+            <td>550</td>
+            <td>22-HR</td>
+            <td>
+              <span class="role-badge role-hr">HR</span>
+              <span class="role-badge role-hod">HOD</span>
+              <span class="role-badge role-employee">Emp</span>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Priyadarshini</strong></td>
+            <td><code>priyadarshini@autocratengineers.in</code></td>
+            <td>HR-PRIYA</td>
+            <td>22-HR</td>
+            <td>
+              <span class="role-badge role-hr">HR</span>
+              <span class="role-badge role-hod">HOD</span>
+              <span class="role-badge role-employee">Emp</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>3.3 Heads of Department (HOD)</h3>
+      <p>HODs have <strong>HOD + EMPLOYEE</strong> roles. They oversee their department's attendance and can approve leaves.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Work Email</th>
+            <th>Emp ID</th>
+            <th>Department</th>
+            <th>Roles</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Abhishek Gowda H C</strong></td>
+            <td><code>abhishek@autocratengineers.in</code></td>
+            <td>1112</td>
+            <td>03-CNC</td>
+            <td>
+              <span class="role-badge role-hod">HOD</span>
+              <span class="role-badge role-employee">Emp</span>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Selvadurai S K</strong></td>
+            <td><code>selva@autocratengineers.in</code></td>
+            <td>1720</td>
+            <td>02-VMC / Operations</td>
+            <td>
+              <span class="role-badge role-hod">HOD</span>
+              <span class="role-badge role-employee">Emp</span>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Y Bharath</strong></td>
+            <td><code>bharath@autocratengineers.in</code></td>
+            <td>1053</td>
+            <td>16-Accounts</td>
+            <td>
+              <span class="role-badge role-hod">HOD</span>
+              <span class="role-badge role-employee">Emp</span>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Mary Basilica</strong></td>
+            <td><code>mary@autocratengineers.in</code></td>
+            <td>124</td>
+            <td>11-Logistics</td>
+            <td>
+              <span class="role-badge role-hod">HOD</span>
+              <span class="role-badge role-employee">Emp</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>3.4 Employees</h3>
+      <p>Regular employees have the <strong>EMPLOYEE</strong> role only. They can view their personal attendance dashboard.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Login Method</th>
+            <th>Emp ID</th>
+            <th>Department</th>
+            <th>Role</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Nikhil Ambaji Hanchate</strong></td>
+            <td><code>nikhil@autocratengineers.in</code> or ID: <code>212230028</code></td>
+            <td>212230028</td>
+            <td>23-IT</td>
+            <td><span class="role-badge role-employee">Employee</span></td>
+          </tr>
+          <tr>
+            <td><strong>C G Shashanth</strong></td>
+            <td><code>cgshashanth@autocratengineers.in</code> or ID: <code>212230027</code></td>
+            <td>212230027</td>
+            <td>23-IT</td>
+            <td><span class="role-badge role-employee">Employee</span></td>
+          </tr>
+          <tr>
+            <td colspan="5" style="text-align:center; color: var(--text-muted); font-style: italic; padding: 14px;">
+              All other employees log in using their Employee ID and default password. They are automatically assigned the EMPLOYEE role.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ===== 4. AUTHENTICATION ===== -->
+    <section class="page-break">
+      <h2>4. Authentication & Login</h2>
+
+      <h3>4.1 Login Methods</h3>
+      <p>The system supports <strong>two login methods</strong> through a single login form:</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 30%;">Method</th>
+            <th>Who Uses It</th>
+            <th>Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Work Email</strong><br/><code>name@autocratengineers.in</code></td>
+            <td>Superusers, HR, HODs, and any registered corporate employees</td>
+            <td><code>swathi@autocratengineers.in</code></td>
+          </tr>
+          <tr>
+            <td><strong>Employee ID</strong><br/>(numeric or alphanumeric)</td>
+            <td>All employees (including those with elevated roles like ADMIN/HR/HOD)</td>
+            <td><code>2011</code>, <code>550</code>, <code>212230027</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="info-box success">
+        <strong>✅ Smart Role Resolution:</strong> If an Employee ID matches a registered user who has elevated roles (e.g., ADMIN, HR, HOD), the system automatically assigns their actual roles — not just EMPLOYEE. For example, Employee ID <code>2011</code> resolves to Mervin (ADMIN).
+      </div>
+
+      <h3>4.2 Authentication Flow</h3>
+      <div class="flow-container">
+        <div class="flow-step">
+          <span class="step-num">Step 1</span>
+          <span class="step-label">User enters Email or Employee ID + Password</span>
+        </div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-step">
+          <span class="step-num">Step 2</span>
+          <span class="step-label">System detects login type (@ = email, else = ID)</span>
+        </div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-step">
+          <span class="step-num">Step 3</span>
+          <span class="step-label">Password validated against stored or default</span>
+        </div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-step">
+          <span class="step-num">Step 4</span>
+          <span class="step-label">Roles resolved &amp; session created</span>
+        </div>
+      </div>
+
+      <h3>4.3 Password Policy</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th>Detail</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Default Password</strong></td>
+            <td><code>12345</code> — Assigned to all new accounts</td>
+          </tr>
+          <tr>
+            <td><strong>Legacy Password</strong></td>
+            <td><code>1234</code> — Still accepted for backward compatibility</td>
+          </tr>
+          <tr>
+            <td><strong>Custom Passwords</strong></td>
+            <td>Users can change their password via <strong>Profile → Preferences & Security</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Password Storage</strong></td>
+            <td>Custom passwords are saved to <code>localStorage</code> (per-browser). The key is <code>autocrat_user_passwords</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="info-box warning">
+        <strong>⚠️ Important:</strong> Passwords are currently stored in the browser's localStorage and are <strong>not</strong> server-side. Clearing browser data will reset passwords to the default. A server-backed authentication system is recommended for production deployment.
+      </div>
+    </section>
+
+    <!-- ===== 5. PERMISSION MATRIX ===== -->
+    <section class="page-break">
+      <h2>5. Permission Matrix</h2>
+      <p>The following table shows which features each role can access. These are enforced via <code>SecurityGates</code> in the application code.</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Permission / Feature</th>
+            <th style="text-align:center;">ADMIN</th>
+            <th style="text-align:center;">HR</th>
+            <th style="text-align:center;">HOD</th>
+            <th style="text-align:center;">EMPLOYEE</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>View personal attendance & punches</td>
+            <td style="text-align:center;"><span class="check">✓</span></td>
+            <td style="text-align:center;"><span class="check">✓</span></td>
+            <td style="text-align:center;"><span class="check">✓</span></td>
+            <td style="text-align:center;"><span class="check">✓</span></td>
+          </tr>
+          <tr>
+            <td>View own profile & leave balances</td>
+            <td style="text-align:center;"><span class="check">✓</span></td>
+            <td style="text-align:center;"><span class="check">✓</span></td>
+            <td style="text-align:center;"><span class="check">✓</span></td>
+            <td style="text-align:center;"><span class="check">✓</span></td>
+          </tr>
+          <tr>
+            <td>Change own password</td>
+            <td style="text-align:center;"><span class="check">✓</span></td>
+            <td style="text-align:center;"><span class="check">✓</span></td>
+            <td style="text-align:center;"><span class="check">✓</span></td>
+            <td style="text-align:center;"><span class="check">✓</span></td>
+          </tr>
+          <tr>
+            <td>Access team / department views</td>
+            <td style="text-align:center;"><span class="check">✓</span></td>
+            <td style="text-align:center;"><span class="check">✓</span></td>
+            <td style="text-align:center;"><span class="check">✓</span></td>
+            <td style="text-align:center;"><span class="cross">✗</span></td>
+          </tr>
+          <tr>
+            <td>Approve leave requests</td>
+            <td style="text-align:center;"><span class="check">✓</span></td>
+            <td style="text-align:center;"><span class="check">✓</span></td>
+            <td style="text-align:center;"><span class="check">✓</span></td>
+            <td style="text-align:center;"><span class="cross">✗</span></td>
+          </tr>
+          <tr>
+            <td>Manage leaves (add/edit/delete)</td>
+            <td style="text-align:center;"><span class="check">✓</span></td>
+            <td style="text-align:center;"><span class="check">✓</span></td>
+            <td style="text-align:center;"><span class="cross">✗</span></td>
+            <td style="text-align:center;"><span class="cross">✗</span></td>
+          </tr>
+          <tr>
+            <td>Export payroll data</td>
+            <td style="text-align:center;"><span class="check">✓</span></td>
+            <td style="text-align:center;"><span class="check">✓</span></td>
+            <td style="text-align:center;"><span class="cross">✗</span></td>
+            <td style="text-align:center;"><span class="cross">✗</span></td>
+          </tr>
+          <tr>
+            <td>Upload attendance data (XLSX)</td>
+            <td style="text-align:center;"><span class="check">✓</span></td>
+            <td style="text-align:center;"><span class="check">✓</span></td>
+            <td style="text-align:center;"><span class="cross">✗</span></td>
+            <td style="text-align:center;"><span class="cross">✗</span></td>
+          </tr>
+          <tr>
+            <td>View full admin dashboard</td>
+            <td style="text-align:center;"><span class="check">✓</span></td>
+            <td style="text-align:center;"><span class="check">✓</span></td>
+            <td style="text-align:center;"><span class="check">✓</span></td>
+            <td style="text-align:center;"><span class="cross">✗</span></td>
+          </tr>
+          <tr>
+            <td>Edit system rules & settings</td>
+            <td style="text-align:center;"><span class="check">✓</span></td>
+            <td style="text-align:center;"><span class="cross">✗</span></td>
+            <td style="text-align:center;"><span class="cross">✗</span></td>
+            <td style="text-align:center;"><span class="cross">✗</span></td>
+          </tr>
+          <tr>
+            <td>Manage user accounts & privileges</td>
+            <td style="text-align:center;"><span class="check">✓</span></td>
+            <td style="text-align:center;"><span class="cross">✗</span></td>
+            <td style="text-align:center;"><span class="cross">✗</span></td>
+            <td style="text-align:center;"><span class="cross">✗</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>5.1 SecurityGates Reference</h3>
+      <p>These are the programmatic permission checks used in the codebase:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Gate Function</th>
+            <th>Allowed Roles</th>
+            <th>Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>canManageLeaves</code></td>
+            <td><span class="role-badge role-admin">Admin</span> <span class="role-badge role-hr">HR</span></td>
+            <td>Add, edit, or delete leave records</td>
+          </tr>
+          <tr>
+            <td><code>canExportPayroll</code></td>
+            <td><span class="role-badge role-admin">Admin</span> <span class="role-badge role-hr">HR</span></td>
+            <td>Export payroll data to Excel/CSV</td>
+          </tr>
+          <tr>
+            <td><code>canAccessTeamViews</code></td>
+            <td><span class="role-badge role-admin">Admin</span> <span class="role-badge role-hr">HR</span> <span class="role-badge role-hod">HOD</span></td>
+            <td>View team and department attendance data</td>
+          </tr>
+          <tr>
+            <td><code>canApproveLeaves</code></td>
+            <td><span class="role-badge role-admin">Admin</span> <span class="role-badge role-hr">HR</span> <span class="role-badge role-hod">HOD</span></td>
+            <td>Approve or reject employee leave requests</td>
+          </tr>
+          <tr>
+            <td><code>canEditRules</code></td>
+            <td><span class="role-badge role-admin">Admin</span></td>
+            <td>Modify system configuration and rules</td>
+          </tr>
+          <tr>
+            <td><code>isEmployeeOnly</code></td>
+            <td><span class="role-badge role-employee">Employee</span></td>
+            <td>Checks if user has NO elevated roles (employee-only view)</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ===== 6. DASHBOARD VIEWS ===== -->
+    <section class="page-break">
+      <h2>6. Dashboard Views by Role</h2>
+
+      <h3>6.1 Admin / HR / HOD View</h3>
+      <p>Users with ADMIN, HR, or HOD roles see the <strong>full administrative dashboard</strong> which includes:</p>
+      <ul>
+        <li><strong>Attendance Matrix</strong> — Full monthly view of all employees across departments</li>
+        <li><strong>Department-wise Reports</strong> — Breakdowns by department with filtering</li>
+        <li><strong>Leave Summary Table</strong> — Overview of all leave balances and usage</li>
+        <li><strong>Data Upload</strong> — Import attendance XLSX files (Admin/HR only)</li>
+        <li><strong>Payroll Export</strong> — Generate payroll-ready exports (Admin/HR only)</li>
+        <li><strong>System Settings</strong> — Configure rules and parameters (Admin only)</li>
+        <li><strong>Employee Search</strong> — Search and drill-down into any employee's records</li>
+      </ul>
+
+      <h3>6.2 Employee View</h3>
+      <p>Users with only the EMPLOYEE role see a <strong>personal dashboard</strong> tailored to their own data:</p>
+      <ul>
+        <li><strong>Daily Attendance Log</strong> — Personal daily attendance status with month navigation</li>
+        <li><strong>Punch Records</strong> — In/Out punch timestamps for each day</li>
+        <li><strong>Attendance Summary</strong> — Present days, absences, half-days, LWP days</li>
+        <li><strong>Leave Balances</strong> — PL, CL, SL balances (available via Profile)</li>
+        <li><strong>Profile & Security</strong> — View personal info, change password</li>
+      </ul>
+
+      <div class="info-box note">
+        <strong>ℹ️ Note:</strong> If an employee logs in using their Employee ID and that ID is registered under an admin/HR/HOD account, they will see the admin dashboard — not the employee view.
+      </div>
+    </section>
+
+    <!-- ===== 7. HOW TO ADD NEW USERS ===== -->
+    <section>
+      <h2>7. How to Add or Modify Users</h2>
+      <p>User management is configured in the file: <code>src/config/security.ts</code></p>
+
+      <h3>7.1 Adding a New Elevated User (Admin/HR/HOD)</h3>
+      <ol>
+        <li>
+          <strong>Add to <code>USER_PERMISSIONS_MATRIX</code></strong> — Map the work email to the desired role array:
+          <br/><code>'newuser@autocratengineers.in': [UserRole.HOD, UserRole.EMPLOYEE]</code>
+        </li>
+        <li>
+          <strong>Add to <code>USER_METADATA_REGISTRY</code></strong> — Provide name, department, and employee ID:
+          <br/><code>'newuser@autocratengineers.in': { name: 'New User', department: 'X-Dept', emp_id: '9999' }</code>
+        </li>
+        <li><strong>Rebuild the application</strong> — Run <code>npm run build</code> to apply changes.</li>
+      </ol>
+
+      <h3>7.2 Adding Regular Employees</h3>
+      <p>Regular employees <strong>do not need</strong> to be manually added to the code. Any employee can log in using their Employee ID from the attendance data. The system automatically:</p>
+      <ul>
+        <li>Looks up their name from the loaded attendance roster</li>
+        <li>Assigns the <code>EMPLOYEE</code> role</li>
+        <li>Creates their session with the default password (<code>12345</code>)</li>
+      </ul>
+
+      <div class="info-box success">
+        <strong>✅ Zero-config for employees:</strong> As long as an employee's ID exists in the uploaded attendance data, they can log in immediately with no setup required.
+      </div>
+
+      <h3>7.3 Changing a User's Role</h3>
+      <p>To promote or demote a user, edit their entry in <code>USER_PERMISSIONS_MATRIX</code>:</p>
+      <ul>
+        <li><strong>Promote to HR:</strong> Change <code>[UserRole.EMPLOYEE]</code> → <code>[UserRole.HR, UserRole.HOD, UserRole.EMPLOYEE]</code></li>
+        <li><strong>Demote to Employee:</strong> Remove the email entry from <code>USER_PERMISSIONS_MATRIX</code> entirely</li>
+      </ul>
+    </section>
+
+    <!-- ===== 8. SECURITY ARCHITECTURE ===== -->
+    <section class="page-break">
+      <h2>8. Security Architecture</h2>
+
+      <h3>8.1 Source File</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>File</th>
+            <th>Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>src/config/security.ts</code></td>
+            <td>Central RBAC configuration — roles, user registry, authentication logic, permission gates</td>
+          </tr>
+          <tr>
+            <td><code>src/App.tsx</code></td>
+            <td>Login form UI, session management, role-based view routing</td>
+          </tr>
+          <tr>
+            <td><code>src/components/profile/UserProfileModal.tsx</code></td>
+            <td>User profile, leave balance display, password change functionality</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>8.2 Key Functions</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Function</th>
+            <th>File</th>
+            <th>Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>authenticateUser()</code></td>
+            <td>security.ts</td>
+            <td>Validates credentials and builds the session object with roles</td>
+          </tr>
+          <tr>
+            <td><code>getUserRoles()</code></td>
+            <td>security.ts</td>
+            <td>Returns array of roles for a given email/ID</td>
+          </tr>
+          <tr>
+            <td><code>getPrimaryRole()</code></td>
+            <td>security.ts</td>
+            <td>Determines highest-privilege role from role array</td>
+          </tr>
+          <tr>
+            <td><code>hasRole() / hasAnyRole()</code></td>
+            <td>security.ts</td>
+            <td>Checks if a user holds a specific role or any of several roles</td>
+          </tr>
+          <tr>
+            <td><code>getUserPassword() / setUserPassword()</code></td>
+            <td>security.ts</td>
+            <td>Read/write custom passwords to localStorage</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>8.3 Session Object Structure</h3>
+      <p>Upon successful authentication, a <code>SecurityUser</code> object is created with the following properties:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Property</th>
+            <th>Type</th>
+            <th>Example</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>email</code></td>
+            <td>string</td>
+            <td><code>mvp@autocratengineers.in</code></td>
+            <td>The user's work email (or auto-generated from ID)</td>
+          </tr>
+          <tr>
+            <td><code>name</code></td>
+            <td>string</td>
+            <td><code>Mervin Ezekiel V</code></td>
+            <td>Display name from registry or roster</td>
+          </tr>
+          <tr>
+            <td><code>roles</code></td>
+            <td>UserRole[]</td>
+            <td><code>[ADMIN, HR, HOD, EMPLOYEE]</code></td>
+            <td>All assigned roles</td>
+          </tr>
+          <tr>
+            <td><code>primaryRole</code></td>
+            <td>UserRole</td>
+            <td><code>ADMIN</code></td>
+            <td>Highest privilege role</td>
+          </tr>
+          <tr>
+            <td><code>role</code></td>
+            <td>string</td>
+            <td><code>'admin'</code></td>
+            <td>Lowercase convenience string for UI routing</td>
+          </tr>
+          <tr>
+            <td><code>department</code></td>
+            <td>string</td>
+            <td><code>23-IT</code></td>
+            <td>User's department</td>
+          </tr>
+          <tr>
+            <td><code>emp_id</code></td>
+            <td>string</td>
+            <td><code>2011</code></td>
+            <td>Employee ID</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ===== 9. QUICK REFERENCE ===== -->
+    <section>
+      <h2>9. Quick Reference — Login Credentials</h2>
+      <p>Use this table as a quick reference for testing and day-to-day logins:</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>User</th>
+            <th>Login Input</th>
+            <th>Password</th>
+            <th>Result</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Swathi A</td>
+            <td><code>swathi@autocratengineers.in</code></td>
+            <td><code>12345</code></td>
+            <td><span class="role-badge role-admin">Admin</span> Dashboard</td>
+          </tr>
+          <tr>
+            <td>Bala</td>
+            <td><code>bala@autocratengineers.in</code></td>
+            <td><code>12345</code></td>
+            <td><span class="role-badge role-admin">Admin</span> Dashboard</td>
+          </tr>
+          <tr>
+            <td>Mervin (by email)</td>
+            <td><code>mvp@autocratengineers.in</code></td>
+            <td><code>12345</code></td>
+            <td><span class="role-badge role-admin">Admin</span> Dashboard</td>
+          </tr>
+          <tr>
+            <td>Mervin (by ID)</td>
+            <td><code>2011</code></td>
+            <td><code>12345</code></td>
+            <td><span class="role-badge role-admin">Admin</span> Dashboard</td>
+          </tr>
+          <tr>
+            <td>K AnuRaj</td>
+            <td><code>anuraj@autocratengineers.in</code></td>
+            <td><code>12345</code></td>
+            <td><span class="role-badge role-hr">HR</span> Dashboard</td>
+          </tr>
+          <tr>
+            <td>Abhishek</td>
+            <td><code>abhishek@autocratengineers.in</code></td>
+            <td><code>12345</code></td>
+            <td><span class="role-badge role-hod">HOD</span> Dashboard</td>
+          </tr>
+          <tr>
+            <td>Any Employee</td>
+            <td><code>[Employee ID]</code></td>
+            <td><code>12345</code></td>
+            <td><span class="role-badge role-employee">Employee</span> View</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+      <p><strong>Autocrat Engineers India Pvt. Ltd.</strong></p>
+      <p>Autocrat Attendance & Leave Management System (AMS-AE) — RBAC Guide v1.0</p>
+      <p>Document prepared: September 2026 | Confidential — For internal use only</p>
+    </footer>
+
+  </div>
+
+  <!-- Print / Save as PDF button (visible on screen only) -->
+  <button class="print-btn no-print" onclick="window.print()">
+    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+    Save as PDF
+  </button>
+
+</body>
+</html>

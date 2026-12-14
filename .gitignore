@@ -1,0 +1,30 @@
+# Dependencies & Node
+frontend/node_modules
+node_modules
+
+# Build artifacts
+frontend/dist
+dist
+build
+*.spec
+
+# Python
+__pycache__
+*.pyc
+backend/__pycache__
+backend/*/__pycache__
+.venv
+venv
+
+# OS / Environment
+.DS_Store
+*.log
+*.sqlite
+*.db
+
+# Data files (keep sample templates in docs/resources)
+docs/resources/*.xlsx
+!docs/resources/sample.xlsx
+
+# Local savepoints (binary DB dumps & working patches)
+.savepoints/
